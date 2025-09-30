@@ -30,25 +30,26 @@ export function CheckoutAddress() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedAddressForMenu, setSelectedAddressForMenu] = useState<Address | null>(null);
 
-  const loadAddresses = async () => {
-    try {
-      setLoading(true);
-      const savedAddresses = await getSavedAddresses();
-      setAddresses(savedAddresses);
-      
-      const primaryAddress = savedAddresses.find(addr => addr.isPrimary);
-      if (primaryAddress) {
-        setSelectedAddressId(primaryAddress.id);
-      } else if (savedAddresses.length > 0) {
-        setSelectedAddressId(savedAddresses[0].id);
-      }
-    } catch {
-      setError('Failed to load addresses');
-    } finally {
-      setLoading(false);
-    }
-  };
   useEffect(() => {
+    const loadAddresses = async () => {
+      try {
+        setLoading(true);
+        const savedAddresses = await getSavedAddresses();
+        setAddresses(savedAddresses);
+        
+        const primaryAddress = savedAddresses.find(addr => addr.isPrimary);
+        if (primaryAddress) {
+          setSelectedAddressId(primaryAddress.id);
+        } else if (savedAddresses.length > 0) {
+          setSelectedAddressId(savedAddresses[0].id);
+        }
+      } catch {
+        setError('Failed to load addresses');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     loadAddresses();
   }, []);
 
