@@ -182,7 +182,11 @@ export function AddressFormModal({
             fullWidth
           />
 
-          <Box sx={{ display: 'flex', gap: 2 }}>
+          <Box sx={{ 
+            display: 'flex', 
+            flexDirection: { xs: 'column', sm: 'row' },
+            gap: 2 
+          }}>
             <TextField
               label="City"
               value={formData.city}
@@ -190,7 +194,8 @@ export function AddressFormModal({
               error={!!errors.city}
               helperText={errors.city}
               required
-              sx={{ flex: 2 }}
+              sx={{ flex: { xs: 'none', sm: 2 } }}
+              fullWidth
             />
 
             <TextField
@@ -200,7 +205,8 @@ export function AddressFormModal({
               error={!!errors.state}
               helperText={errors.state}
               required
-              sx={{ flex: 1 }}
+              sx={{ flex: { xs: 'none', sm: 1 } }}
+              fullWidth
             />
 
             <TextField
@@ -210,7 +216,8 @@ export function AddressFormModal({
               error={!!errors.postcode}
               helperText={errors.postcode}
               required
-              sx={{ flex: 1 }}
+              sx={{ flex: { xs: 'none', sm: 1 } }}
+              fullWidth
             />
           </Box>
         </Box>

@@ -65,10 +65,37 @@ export function AddressDropdown({
       >
         {addresses.map((address) => (
           <MenuItem key={address.id} value={address.id}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%' }}>
-              <Box sx={{ flex: 1 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
-                  <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
+            <Box sx={{ 
+              display: 'flex', 
+              justifyContent: 'space-between', 
+              alignItems: 'center', 
+              width: '100%',
+              minWidth: 0, 
+              paddingBottom: '4px',
+            }}>
+              <Box sx={{ 
+                flex: 1, 
+                minWidth: 0, 
+                overflow: 'hidden' 
+              }}>
+                <Box sx={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: 1, 
+                  mb: 0.5,
+                  flexWrap: 'wrap' 
+                }}>
+                  <Typography 
+                    variant="body2" 
+                    sx={{ 
+                      fontWeight: 'bold',
+                      overflow: 'hidden',
+                      paddingBottom: '4px',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      maxWidth: { xs: '120px', sm: '200px' } 
+                    }}
+                  >
                     {address.label}
                   </Typography>
                   {address.isPrimary && (
@@ -77,21 +104,54 @@ export function AddressDropdown({
                       size="small" 
                       color="primary"
                       variant="outlined"
-                      sx={{ fontSize: '0.75rem', height: 18 }}
+                      sx={{ 
+                        fontSize: '0.75rem', 
+                        height: 18,
+                        flexShrink: 0 
+                      }}
                     />
                   )}
                 </Box>
-                <Typography variant="body2">
-                  {address.addressLine1}
-                  {address.addressLine2 && `, ${address.addressLine2}`}
-                  {`, ${address.city}, ${address.state} ${address.postcode}`}
-                </Typography>
+                <Box sx={{ 
+                  display: 'flex', 
+                  flexDirection: 'column',
+                  gap: 0.25
+                }}>
+                  <Typography 
+                    variant="body2" 
+                    sx={{
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      lineHeight: 1.2
+                    }}
+                  >
+                    {address.addressLine1}
+                    {address.addressLine2 && `, ${address.addressLine2}`}
+                  </Typography>
+                  <Typography 
+                    variant="body2" 
+                    sx={{
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      lineHeight: 1.2,
+                      color: 'text.secondary'
+                    }}
+                  >
+                    {address.city}, {address.state} {address.postcode}
+                  </Typography>
+                </Box>
               </Box>
               <IconButton
                 size="small"
                 onClick={(e) => handleMenuOpen(e, address)}
                 onMouseDown={(e) => e.stopPropagation()}
-                sx={{ ml: 1, opacity: 0.7 , zIndex: 1000 }}
+                sx={{ 
+                  ml: 1, 
+                  zIndex: 1000,
+                  flexShrink: 0 
+                }}
               >
                 <MoreVert fontSize="small" />
               </IconButton>
